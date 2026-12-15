@@ -1,7 +1,7 @@
 {
   "name": "ai-project-setup",
   "displayName": "AI Project Setup",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sets up and maintains the best folder structure for any AI project (code or not): one rules file every assistant reads, a handoff file that carries state between sessions, short project instructions that never go stale, and routines that keep it all current.",
   "author": {
     "name": "itsmahmoodfathi"

@@ -23,6 +23,7 @@ Templates for each file are in the `templates/` folder next to this SKILL.md. Co
 
 ## Steps
 
+0. **Pick the folder.** Use the current folder if it is the project (it has the project's files, or the person said "this folder" or "here"), or if it is empty. If the session is in a general place (the home folder, Desktop, Downloads, a parent folder of many projects) or the person said "new project", create a new folder yourself: `~/<project-name>` in kebab-case, from the name they gave or from the project's purpose (add `-2` if it exists). Work in that folder from here on, and tell them its path at the end.
 1. **Look first.** List the folder. If it already has AGENTS.md, CLAUDE.md, README, .cursorrules, GEMINI.md, copilot-instructions or any instructions file, read them. You are upgrading, not replacing: never overwrite or delete an existing file. Move rules from those files into AGENTS.md, and leave a one-line pointer behind (`Rules moved to AGENTS.md`).
 2. **Learn the project in at most five questions**, only the ones you cannot answer by reading the folder. Ask them all in one message, each with suggested answers:
    - What is this project for, in one sentence, and who is it for?
@@ -36,7 +37,7 @@ Templates for each file are in the `templates/` folder next to this SKILL.md. Co
 5. **If the work repeats**, add one example skill in `.claude/skills/` from `templates/skill-example/SKILL.md`, named for the real workflow. Otherwise skip it.
 6. **If the folder is a git repository**, add a `.gitignore` entry for secrets and large media if missing, and commit only the files you created, with explicit paths.
 7. **Check your work** with the `checkup` skill (or read the files again yourself): no placeholders left, CLAUDE.md imports AGENTS.md, every path you wrote exists, AGENTS.md is under 20 KB, PROJECT-INSTRUCTIONS.md text is under 16,000 characters.
-8. **Tell the person what to do**, as a short numbered list with exact clicks and the text to paste. For Claude Projects: open the project, gear icon, General, Project instructions, paste the text from PROJECT-INSTRUCTIONS.md, Save. For ChatGPT Projects: open the project, Project settings (or the instructions field), paste, Save. For a Gemini Gem: edit the Gem, paste into Instructions, Save.
+8. **Tell the person what to do**, as a short numbered list with exact clicks and the text to paste. If you created a new folder, step 1 is: "Next time, open Claude Code in `<folder>`" (Terminal: `cd <folder> && claude`; desktop app: choose that folder when you start a session). For Claude Projects: open the project, gear icon, General, Project instructions, paste the text from PROJECT-INSTRUCTIONS.md, Save. For ChatGPT Projects: open the project, Project settings (or the instructions field), paste, Save. For a Gemini Gem: edit the Gem, paste into Instructions, Save.
 
 ## Rules that make this structure work
 
