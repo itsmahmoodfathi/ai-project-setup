@@ -13,4 +13,4 @@ Draft issue 2 with the write-issue skill. Topic: "three ways to summarize a long
 
 ## State
 - 2026-01-05: Issue 1 drafted with sources checked (drafts/issue-001.md, drafts/issue-001-notes.md). Not scheduled.
-- 2026-01-04: Project set up with the Project OS structure.
+- 2026-01-04: Project set up with the AI Project Setup structure.

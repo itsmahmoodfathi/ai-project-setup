@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Sets up a new AI project folder (or upgrades an existing one) with the Project OS structure - AGENTS.md rules, CLAUDE.md import, HANDOFF.md state file, START-HERE.md map, a decisions log and short project instructions for Claude Projects, ChatGPT Projects or Gemini Gems. Use for "set up this project", "new project", "organize this folder for Claude", "make an AGENTS.md", or when a folder has no AGENTS.md or CLAUDE.md yet.
+description: Sets up a new AI project folder (or upgrades an existing one) with the AI Project Setup structure - AGENTS.md rules, CLAUDE.md import, HANDOFF.md state file, START-HERE.md map, a decisions log and short project instructions for Claude Projects, ChatGPT Projects or Gemini Gems. Use for "set up this project", "new project", "organize this folder for Claude", "make an AGENTS.md", or when a folder has no AGENTS.md or CLAUDE.md yet.
 ---
 
 # Set up a project

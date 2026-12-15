@@ -1,8 +1,8 @@
-# Project OS
+# AI Project Setup
 
 **Give any AI project a memory that does not go stale.**
 
-Project OS sets up and maintains a simple folder structure so that Claude, ChatGPT, Codex, Gemini or Cursor knows your rules, the current state and the next task within a minute, and you never repeat yourself. It works for any kind of project: code, content, research, a course, a job search, business operations.
+AI Project Setup sets up and maintains a simple folder structure so that Claude, ChatGPT, Codex, Gemini or Cursor knows your rules, the current state and the next task within a minute, and you never repeat yourself. It works for any kind of project: code, content, research, a course, a job search, business operations.
 
 It is built for the new way of working with AI: one coordinator conversation that starts many threads (Claude Projects), sessions on your own computer, and several tools on the same folder.
 
@@ -44,9 +44,9 @@ Plus a filled example: [`examples/sample-newsletter`](examples/sample-newsletter
 ### Claude Code (terminal, desktop app, or web)
 ```
 /plugin marketplace add itsmahmoodfathi/plugins
-/plugin install project-os@itsmahmoodfathi
+/plugin install ai-project-setup@itsmahmoodfathi
 ```
-Then, in any folder: "set up this project". Skills appear as `/project-os:setup`, `/project-os:handoff` and so on.
+Then, in any folder: "set up this project". Skills appear as `/ai-project-setup:setup`, `/ai-project-setup:handoff` and so on.
 
 Update to the newest version at any time:
 ```

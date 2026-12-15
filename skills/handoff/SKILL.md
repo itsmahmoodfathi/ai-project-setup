@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Ends a work session the Project OS way - updates HANDOFF.md with state, open items and the next task, records any rule change in its one place, and saves or commits only the files this session changed. Use for "wrap up", "end the session", "update the handoff", "save state", or before a long break or a context reset.
+description: Ends a work session the AI Project Setup way - updates HANDOFF.md with state, open items and the next task, records any rule change in its one place, and saves or commits only the files this session changed. Use for "wrap up", "end the session", "update the handoff", "save state", or before a long break or a context reset.
 ---
 
 # Hand off

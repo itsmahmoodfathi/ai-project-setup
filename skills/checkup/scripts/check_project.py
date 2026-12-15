@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Project OS checkup: audits a project folder's AI setup. Read-only.
+"""AI Project Setup checkup: audits a project folder's AI setup. Read-only.
 
 Usage: python3 check_project.py [PROJECT_DIR] [--json] [--stale-days N]
 
@@ -204,7 +204,7 @@ def main() -> int:
     if a.json:
         print(json.dumps({"root": str(root), "score": score, "results": results}, indent=2))
     else:
-        print(f"Project OS checkup: {root}")
+        print(f"AI Project Setup checkup: {root}")
         for r in results:
             print(f"  {r['level']:<4}  {r['check']:<13} {r['message']}")
         print(f"Score {score}/100  ({passes} pass, {warns} warn, {fails} fail)")
