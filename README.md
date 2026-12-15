@@ -6,6 +6,8 @@ AI Project Setup sets up and maintains a simple folder structure so that Claude,
 
 It is built for the new way of working with AI: one coordinator conversation that starts many threads (Claude Projects), sessions on your own computer, and several tools on the same folder.
 
+**Do I need a folder first?** Open Claude Code in the folder of your project (new and empty, or one you already have) and say "set up this project". It writes AGENTS.md, CLAUDE.md, HANDOFF.md, START-HERE.md, docs/DECISIONS.md and PROJECT-INSTRUCTIONS.md there. In a folder that already has files it adds to them and never overwrites anything.
+
 ## Easiest way: give your AI the link
 
 Paste this into Claude Code (the terminal, the desktop app or claude.ai/code):
