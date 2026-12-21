@@ -1,6 +1,6 @@
 ---
-name: instructions
-description: Writes or refreshes the short project instructions text that a person pastes into Claude Projects (coordinator and threads), claude.ai Projects, ChatGPT Projects or a Gemini Gem, so that it points to the folder's AGENTS.md and HANDOFF.md and never goes stale. Use for "write the project instructions", "update my project prompt", "instructions for my ChatGPT project", or after AGENTS.md changed its approval list.
+name: project-instructions
+description: 'Writes or refreshes the short project instructions text that a person pastes into Claude Projects (coordinator and threads), claude.ai Projects, ChatGPT Projects or a Gemini Gem, so that it points to the folder''s AGENTS.md and HANDOFF.md and never goes stale. Use for "write the project instructions", "update my project prompt", "instructions for my ChatGPT project", or after AGENTS.md changed its approval list.'
 ---
 
 # Project instructions that never go stale
@@ -16,8 +16,8 @@ The idea: project instructions are pasted by hand, so they go stale. Make them a
 6. Reply language and tone in one line.
 
 ## Steps
-1. Read AGENTS.md (and HANDOFF.md, START-HERE.md if present). If there is no AGENTS.md, use the `setup` skill first.
-2. Write the text into PROJECT-INSTRUCTIONS.md below a `---` line, using the setup skill's `templates/PROJECT-INSTRUCTIONS.md`. Aim for under 3,000 characters; the hard limit for Claude Projects is 16,000.
+1. Read AGENTS.md (and HANDOFF.md, START-HERE.md if present). If there is no AGENTS.md, use the `project-setup` skill first.
+2. Write the text into PROJECT-INSTRUCTIONS.md below a `---` line, using the project-setup skill's `../project-setup/templates/PROJECT-INSTRUCTIONS.md`. Aim for under 3,000 characters; the hard limit for Claude Projects is 16,000.
 3. Adjust for where it will be pasted:
    - Claude Projects (coordinator and threads): cloud threads read the repository's CLAUDE.md, so the AGENTS.md import reaches them. Threads on the person's own computer start with these instructions but not project memory.
    - claude.ai Projects and Gemini Gems: they cannot read a local folder. Tell the person to add AGENTS.md, HANDOFF.md and START-HERE.md to the project's knowledge files, and to re-upload HANDOFF.md when it changes; or connect the folder through a connector if they have one.

@@ -2,9 +2,10 @@
   "name": "ai-project-setup",
   "displayName": "AI Project Setup",
   "version": "0.1.1",
-  "description": "Sets up and maintains the best folder structure for any AI project (code or not): one rules file every assistant reads, a handoff file that carries state between sessions, short project instructions that never go stale, and routines that keep it all current.",
+  "description": "Gives any AI project (code or not) a memory in its own folder: one rules file every assistant reads, a handoff file that carries the state between sessions, and short project instructions that never go stale.",
   "author": {
-    "name": "itsmahmoodfathi"
+    "name": "itsmahmoodfathi",
+    "url": "https://github.com/itsmahmoodfathi"
   },
   "license": "MIT",
   "keywords": [

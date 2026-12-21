@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-project-setup",
+  "version": "0.1.1",
+  "description": "Gives any AI project (code or not) a memory in its own folder: one rules file every assistant reads, a handoff file that carries the state between sessions, and short project instructions that never go stale.",
+  "author": {
+    "name": "itsmahmoodfathi",
+    "url": "https://github.com/itsmahmoodfathi"
+  },
+  "homepage": "https://github.com/itsmahmoodfathi/ai-project-setup",
+  "repository": "https://github.com/itsmahmoodfathi/ai-project-setup",
+  "license": "MIT",
+  "keywords": [
+    "agents-md",
+    "project-setup",
+    "claude-projects",
+    "handoff",
+    "context-engineering",
+    "templates"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/project-setup/SKILL.md",
+      "interface": {
+        "displayName": "AI Project Setup",
+        "shortDescription": "Rules, state and next task in one folder, for any AI tool",
+        "developerName": "itsmahmoodfathi",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://github.com/itsmahmoodfathi/ai-project-setup",
+        "defaultPrompt": [
+          "Set up this project",
+          "Wrap up this session",
+          "Check my project setup"
+        ],
+        "brandColor": "#2F6FED",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

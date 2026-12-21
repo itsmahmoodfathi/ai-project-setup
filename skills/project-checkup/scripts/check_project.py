@@ -14,7 +14,8 @@ Checks (each PASS, WARN or FAIL):
   8. The same rule line does not appear in two core files.
   9. PROJECT-INSTRUCTIONS.md (text below the first '---' line) is under 16,000
      characters (WARN over 3,000).
- 10. Each skill in .claude/skills/*/SKILL.md has a name and a description.
+ 10. Each skill in .claude/skills/ and .agents/skills/ has a name and a description that strict
+     tools can read (an unquoted ": " in the description makes Codex and others skip the skill).
 Exit code: 1 if any FAIL, else 0. Standard library only.
 """
 from __future__ import annotations
@@ -40,6 +41,8 @@ def read(p: Path) -> str | None:
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):  # Windows consoles cannot always print Arabic paths
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("root", nargs="?", default=".")
     ap.add_argument("--json", action="store_true")
@@ -73,7 +76,7 @@ def main() -> int:
         if any(r["message"].startswith(name + " found as") for r in results):
             continue
         if texts[name] is None:
-            add("FAIL", "core-files", f"{name} is missing (use the setup skill)")
+            add("FAIL", "core-files", f"{name} is missing (use the project-setup skill)")
         else:
             add("PASS", "core-files", f"{name} present")
 
@@ -175,7 +178,7 @@ def main() -> int:
             pi = read(hits[0])
             break
     if pi is None:
-        add("WARN", "instructions", "PROJECT-INSTRUCTIONS.md missing (use the instructions skill)")
+        add("WARN", "instructions", "PROJECT-INSTRUCTIONS.md missing (use the project-instructions skill)")
     else:
         parts = re.split(r"^---\s*$", pi, maxsplit=1, flags=re.M)
         body = parts[1] if len(parts) > 1 else pi
@@ -184,18 +187,23 @@ def main() -> int:
         add(lvl, "instructions", f"project instructions text is {n} characters (limit 16,000, aim under 3,000)")
 
     # 10 skills
-    skills = sorted((root / ".claude" / "skills").glob("*/SKILL.md"))
-    bad = []
+    skills = sorted(p for d in (".claude", ".agents") for p in (root / d / "skills").glob("*/SKILL.md"))
+    bad, broken_yaml = [], False
     for sk in skills:
         t = read(sk) or ""
         fm = re.match(r"^---\s*\n(.*?)\n---", t, re.S)
         ok = fm and re.search(r"^name:\s*\S", fm.group(1), re.M) and re.search(r"^description:\s*\S", fm.group(1), re.M)
         if not ok:
             bad.append(str(sk.relative_to(root)))
+            continue
+        desc = re.search(r"^description:\s*(.+)$", fm.group(1), re.M).group(1)
+        if desc[0] not in "'\">|" and re.search(r":\s", desc):
+            add("FAIL", "skills", f"{sk.relative_to(root)}: put the description in single quotes, its colon breaks strict tools")
+            broken_yaml = True
     for b in bad:
         add("FAIL", "skills", f"{b} needs front matter with name and description")
-    if skills and not bad:
-        add("PASS", "skills", f"{len(skills)} skill(s) in .claude/skills, all with name and description")
+    if skills and not bad and not broken_yaml:
+        add("PASS", "skills", f"{len(skills)} skill(s), all with name and description")
 
     fails = sum(r["level"] == "FAIL" for r in results)
     warns = sum(r["level"] == "WARN" for r in results)

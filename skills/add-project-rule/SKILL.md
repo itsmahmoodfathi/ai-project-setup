@@ -1,6 +1,6 @@
 ---
-name: add-rule
-description: Records a new standing rule, preference or decision in its one canonical place (AGENTS.md, a skill, or START-HERE.md) without creating duplicates, and logs the date and reason in docs/DECISIONS.md. Use for "remember this", "from now on", "always do X", "never do Y", "change the rule about", or when the person corrects the same thing twice.
+name: add-project-rule
+description: 'Records a new standing rule, preference or decision in its one canonical place (AGENTS.md, a skill, or START-HERE.md) without creating duplicates, and logs the date and reason in docs/DECISIONS.md. Use for "remember this", "from now on", "always do X", "never do Y", "change the rule about", or when the person corrects the same thing twice.'
 ---
 
 # Add or change a rule
