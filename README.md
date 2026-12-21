@@ -1,114 +1,201 @@
+<p align="center"><img alt="AI Project Setup" src="assets/readme-hero.png" width="100%"></p>
+
+<p align="center">
+<a href="https://github.com/itsmahmoodfathi/ai-project-setup/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/itsmahmoodfathi/ai-project-setup?label=release"></a>
+<a href="https://github.com/itsmahmoodfathi/ai-project-setup/actions/workflows/validate.yml"><img alt="Tests on Windows, Mac and Linux" src="https://img.shields.io/github/actions/workflow/status/itsmahmoodfathi/ai-project-setup/validate.yml?branch=main&label=Windows%20%C2%B7%20Mac%20%C2%B7%20Linux"></a>
+<a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
+</p>
+
+<p align="center"><a href="#install"><b>Install</b></a> · <a href="#what-you-can-say">What you can say</a> · <a href="#something-not-working">Help</a> · <a href="README.ar.md"><b>بالعربي</b></a></p>
+
 # AI Project Setup
 
-**Give any AI project a memory that does not go stale.**
+**Your AI remembers the rules and the next step, in any tool.** Tired of explaining your project again in every new chat? This writes your rules, the current state and the next task into a few small files. Start in Claude, continue in ChatGPT or Cursor, and it knows where you stopped.
 
-AI Project Setup sets up and maintains a simple folder structure so that Claude, ChatGPT, Codex, Gemini or Cursor knows your rules, the current state and the next task within a minute, and you never repeat yourself. It works for any kind of project: code, content, research, a course, a job search, business operations.
-
-It is built for the new way of working with AI: one coordinator conversation that starts many threads (Claude Projects), sessions on your own computer, and several tools on the same folder.
-
-**Do I need a folder first?** No. Open Claude Code anywhere and say "set up this project" (or "set up a new project called X"). If you are already in your project folder it uses that folder; otherwise it creates one for you (`~/<project-name>`). It writes AGENTS.md, CLAUDE.md, HANDOFF.md, START-HERE.md, docs/DECISIONS.md and PROJECT-INSTRUCTIONS.md, never overwrites an existing file, and tells you which folder to open next time.
-
-## Easiest way: give your AI the link
-
-Paste this into Claude Code (the terminal, the desktop app or claude.ai/code):
-```
-Install the plugin from https://github.com/itsmahmoodfathi/ai-project-setup
-```
-Or in Arabic, Claude understands it the same way:
-```
-نزّلي البلجن ده: https://github.com/itsmahmoodfathi/ai-project-setup
-```
-Claude reads this page and runs the install for you. Then open a new session (or type `/reload-plugins`) and say what you want, for example "set up this project".
-
-Using claude.ai, ChatGPT or another chat app? They cannot install from a link. Download the zips from the [latest release](https://github.com/itsmahmoodfathi/ai-project-setup/releases/latest) and follow [Use it in chat apps](#use-it-in-chat-apps).
-
-## The idea in one picture
-
-```
-your-project/
-├── AGENTS.md                 the rules (one place per rule; every AI tool reads it)
-├── CLAUDE.md                 one line: @AGENTS.md  (so Claude reads the same rules)
-├── HANDOFF.md                the state: done, open, next task  (updated every session)
-├── START-HERE.md             the map: where things live, which skill does which job
-├── PROJECT-INSTRUCTIONS.md   short text you paste once into your project settings
-├── docs/DECISIONS.md         why and when each rule was made
-└── .claude/skills/<name>/    one folder per workflow you repeat
-```
-
-Five rules make it work:
-1. **One place per rule.** Two copies of a rule always drift apart.
-2. **Rules, state and map are separate files.** They change at different speeds.
-3. **Project instructions point to the files, they do not repeat them.** So you paste them once and they never go stale.
-4. **The AI keeps the files current.** Every session ends by updating HANDOFF.md and putting new rules in their one place. You do not edit these files by hand.
-5. **Rules live in the folder, not in chat memory.** Some sessions never load memory; every session can read the folder.
-
-## What is inside
-
-| Skill | Say | It does |
-|---|---|---|
-| `setup` | "set up this project" | Asks up to five questions, then writes the whole structure from templates. Upgrades an existing folder without overwriting anything. |
-| `handoff` | "wrap up" | Updates HANDOFF.md, records new rules, saves or commits only this session's files. |
-| `add-rule` | "from now on..." | Puts a rule in its one right place, replaces near-duplicates, logs the reason. |
-| `instructions` | "write my project instructions" | Writes the short pointer text for Claude Projects, claude.ai Projects, ChatGPT Projects or a Gemini Gem. |
-| `make-skill` | "make this a skill" | Turns a workflow you keep repeating into a reusable skill. |
-| `checkup` | "check my project setup" | Runs a no-install checker (10 checks, score out of 100) and fixes what is safe. |
-
-Plus a filled example: [`examples/sample-newsletter`](examples/sample-newsletter).
+<p align="center"><img alt="AI Project Setup demo" src="assets/readme-demo.gif" width="100%"></p>
+<p align="center"><sub>The files are the ones the plugin writes. The project is the sample in <a href="examples/sample-newsletter">examples/sample-newsletter</a>.</sub></p>
 
 ## Install
 
-### Claude Code (terminal, desktop app, or web)
+Pick your AI tool. The Claude app is the easiest: no terminal, and it works on the free plan too.
+
+<img alt="Four steps in the Claude app: Customize, Plugins, Add. Add marketplace and paste itsmahmoodfathi/plugins. Press Add next to ai-project-setup. Open a new chat and say: set up this project" src="assets/readme-install.png" width="100%">
+
+<details open>
+<summary><b>Claude app or claude.ai</b></summary>
+
+1. Open **Customize**, then **Plugins**, then **Add**, then **Add marketplace**.
+2. Paste `itsmahmoodfathi/plugins` and confirm.
+3. Press **Add** next to **ai-project-setup**.
+4. Open a new chat and say **"set up this project"**.
+
+In a normal chat you upload files and get files back. To let Claude work in a folder on your computer, use the **Code** tab of the desktop app (paid plans).
+
+Your screen has no Add marketplace? Download `ai-project-setup-plugin.zip` from the [latest release](https://github.com/itsmahmoodfathi/ai-project-setup/releases/latest) and choose **Upload plugin**.
+
+</details>
+
+<details>
+<summary><b>Claude Code (terminal, desktop or web)</b></summary>
+
+Paste this into Claude Code and it installs itself:
+```
+Install the plugin from https://github.com/itsmahmoodfathi/ai-project-setup
+```
+Or type the two commands:
 ```
 /plugin marketplace add itsmahmoodfathi/plugins
 /plugin install ai-project-setup@itsmahmoodfathi
 ```
-Then, in any folder: "set up this project". Skills appear as `/ai-project-setup:setup`, `/ai-project-setup:handoff` and so on.
+Then open a new session and say **"set up this project"**.
 
-Update to the newest version at any time:
+</details>
+
+<details>
+<summary><b>Codex and the ChatGPT desktop app</b></summary>
+
+In a terminal:
 ```
-/plugin marketplace update itsmahmoodfathi
+codex plugin marketplace add itsmahmoodfathi/plugins
+codex plugin add ai-project-setup@itsmahmoodfathi
 ```
+Then start a new session and say **"set up this project"**.
 
-### claude.ai (Projects and chat)
-Zip one skill folder (for example `skills/setup`) and upload it in Settings, Capabilities, Skills. Each skill folder is self-contained.
+</details>
 
-### ChatGPT, Codex, Gemini, Cursor and others
-- AGENTS.md is an open standard that Codex, Cursor, Gemini CLI, GitHub Copilot and others read directly.
-- Copy the templates from `skills/setup/templates/` into your folder and fill them in, or ask your assistant to follow `skills/setup/SKILL.md`.
-- Paste the text from your PROJECT-INSTRUCTIONS.md into your ChatGPT Project or Gemini Gem instructions, and add AGENTS.md, HANDOFF.md and START-HERE.md as project files.
-
-## Check any project
+<details>
+<summary><b>Gemini CLI</b></summary>
 
 ```
-python3 skills/checkup/scripts/check_project.py path/to/your-project
+gemini extensions install https://github.com/itsmahmoodfathi/ai-project-setup
 ```
-Python 3 only, nothing to install, read-only.
+Then start `gemini` and say **"set up this project"**.
 
-## Customize it
+</details>
 
-Everything is plain Markdown. Fork it, change the templates to your taste, and keep your version in your own marketplace. Nothing in here assumes a brand, a language or a tool.
+<details>
+<summary><b>GitHub Copilot CLI</b></summary>
 
-
-## For AI assistants: how to install this plugin
-
-If a user gives you this repository's link and asks you to install it, run these two commands in a shell (or the same commands after `/plugin` inside Claude Code):
 ```
-claude plugin marketplace add itsmahmoodfathi/plugins
-claude plugin install ai-project-setup@itsmahmoodfathi
+copilot plugin marketplace add itsmahmoodfathi/plugins
+copilot plugin install ai-project-setup@itsmahmoodfathi
 ```
-- If the marketplace already exists, run `claude plugin marketplace update itsmahmoodfathi` and then the install command.
-- If cloning fails with "Host key verification failed" (git over SSH), run the same commands with HTTPS for that run only: put `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf GIT_CONFIG_VALUE_0=git@github.com:` in front of each command. Do not change the user's git or SSH settings.
-- Then tell the user to open a new session or type `/reload-plugins`, and name one thing to try.
-- Never ask the user for a password or token. The repositories are public.
 
-## Use it in chat apps
+</details>
 
-Every [release](https://github.com/itsmahmoodfathi/ai-project-setup/releases/latest) has one zip per skill (`ai-project-setup-<skill>.zip`) and the whole plugin (`ai-project-setup-plugin.zip`).
+<details>
+<summary><b>Cursor and other AI agents</b></summary>
 
-- **claude.ai** (web or desktop): open **Plugins** in the sidebar (claude.ai/plugins), click **Add**, then **Upload plugin**, and pick `ai-project-setup-plugin.zip`. If your sidebar shows **Customize** instead, go to Customize, Skills, **+**, **Create skill**, **Upload a skill**, and upload the skill zips one by one. Code execution must be on in Settings.
-- **ChatGPT**: open **Skills**, then **Create**, then **Upload from your computer**, and pick a skill zip. Repeat for each skill you want. On a work plan, an admin may need to allow custom skills.
-- **Codex, Gemini CLI, Cursor and other agents**: clone this repository; they read the `skills/*/SKILL.md` files and `AGENTS.md`-style instructions directly.
+With [Node.js](https://nodejs.org) installed, run this in your folder and pick your tool from the list:
+```
+npx skills@latest add itsmahmoodfathi/ai-project-setup
+```
 
-## License
+</details>
 
-MIT. See [LICENSE](LICENSE).
+<details>
+<summary><b>ChatGPT on the web, Gemini app, or any other chat</b></summary>
+
+You get the method, without the automatic install.
+
+1. Download the skill zips you want from the [latest release](https://github.com/itsmahmoodfathi/ai-project-setup/releases/latest) and unzip them.
+2. Create a Project (ChatGPT) or a Gem (Gemini) and add the `SKILL.md` files to it.
+3. Say: **"Follow the SKILL.md that fits my request. Set up this project."**
+
+On ChatGPT Business, Enterprise and Edu you can upload each zip as a skill instead: **Plugins**, **Skills**, **Add**, **Upload from your computer**.
+
+</details>
+
+## First time using Claude Code?
+
+You do not need to know the terminal, and you do not need to create any folder first.
+
+1. Install the [Claude app](https://claude.com/download) for Windows or Mac and sign in with a paid Claude plan.
+2. **Windows only:** install [Git for Windows](https://git-scm.com/download/win), keep every default answer, then restart the Claude app.
+3. Open the **Code** tab and choose any folder, for example Documents.
+4. Paste the install line, answer **yes** when it asks to run a command, and open a new session when it says it is done.
+5. Say **"set up this project"**. It asks you a few questions, creates the folder, and tells you which one to open next time.
+
+## What you can say
+
+Talk normally, in English or Arabic. These are examples, not commands.
+
+| Say | You get | Skill |
+|---|---|---|
+| "set up this project" | asks up to five questions, then writes the files. Never overwrites yours | [`project-setup`](skills/project-setup/SKILL.md) |
+| "wrap up" | saves what is done, what is waiting and the next task | [`project-handoff`](skills/project-handoff/SKILL.md) |
+| "from now on, always ..." | puts the rule in its one place, with the reason | [`add-project-rule`](skills/add-project-rule/SKILL.md) |
+| "write my project instructions" | a short text to paste once into Claude Projects, ChatGPT Projects or a Gem | [`project-instructions`](skills/project-instructions/SKILL.md) |
+| "make this a skill" | turns work you repeat into a skill you can call by name | [`make-project-skill`](skills/make-project-skill/SKILL.md) |
+| "check my project setup" | a score out of 100, and it fixes what is safe to fix | [`project-checkup`](skills/project-checkup/SKILL.md) |
+
+## What it writes
+
+```
+your-project/
+├── AGENTS.md                 the rules, one place for each
+├── CLAUDE.md                 one line that sends Claude to AGENTS.md
+├── HANDOFF.md                done, waiting, next task
+├── START-HERE.md             the map: what lives where
+├── PROJECT-INSTRUCTIONS.md   the short text you paste once into your AI project
+├── docs/DECISIONS.md         why and when each rule was made
+└── .gemini/settings.json     sends Gemini CLI to AGENTS.md
+```
+
+It works for any project: code, content, research, a course, a job search, a business. You do not edit the files by hand. The AI keeps them current when you say "wrap up".
+
+**Why it lasts:** each rule lives in one place, so two copies never disagree. Rules, state and map are separate, because they change at different speeds. And they live in your folder, not in one app's memory, so every tool can read them.
+
+## Honest limits
+
+- The files help only if the AI can read them. In a web chat, add them to a Project; in a tool that opens folders, it reads them itself.
+- Files guide an AI, they do not force it. Keep the important approvals with you.
+- Do not write passwords or private data in these files.
+
+## Your data
+
+Everything is plain text in your own folder. The plugin sends nothing anywhere.
+
+## Something not working?
+
+| You see | Do this |
+|---|---|
+| The skill does not start | Open a **new** session or chat. In Claude Code you can also type `/reload-plugins`. |
+| `git` is not found, or cloning fails, on Windows | Install [Git for Windows](https://git-scm.com/download/win), restart the app and install again. |
+| "Host key verification failed" | Tell your AI: "install it over HTTPS, the steps are in the README". |
+| `python3` is not found | Windows: install Python from the Microsoft Store. Mac: run `xcode-select --install`. Or tell your AI, and it helps you. |
+| Something else | [Tell me here](https://github.com/itsmahmoodfathi/ai-project-setup/issues/new/choose) which AI tool and system you use, and what you saw. |
+
+## Update
+
+| Tool | How |
+|---|---|
+| Claude app | **Customize**, **Plugins**, then update the plugin |
+| Claude Code | `claude plugin marketplace update itsmahmoodfathi`, then `claude plugin update ai-project-setup@itsmahmoodfathi` |
+| Codex | `codex plugin marketplace upgrade`, then the `codex plugin add` line again |
+| Gemini CLI | `gemini extensions update ai-project-setup` |
+| Copilot CLI | `copilot plugin update ai-project-setup@itsmahmoodfathi` |
+| Others | `npx skills@latest update` |
+
+What changed: [CHANGELOG.md](CHANGELOG.md).
+
+## For AI assistants
+
+If a user gives you this link and asks you to install it, run the lines for the tool you are running in, in a shell:
+
+| You are | Run |
+|---|---|
+| Claude Code | `claude plugin marketplace add itsmahmoodfathi/plugins` then `claude plugin install ai-project-setup@itsmahmoodfathi` |
+| Codex | `codex plugin marketplace add itsmahmoodfathi/plugins` then `codex plugin add ai-project-setup@itsmahmoodfathi` |
+| Gemini CLI | `gemini extensions install https://github.com/itsmahmoodfathi/ai-project-setup` |
+| Copilot CLI | `copilot plugin marketplace add itsmahmoodfathi/plugins` then `copilot plugin install ai-project-setup@itsmahmoodfathi` |
+| Any other agent | `npx skills@latest add itsmahmoodfathi/ai-project-setup` |
+
+- If the marketplace is already there, update it first, then install.
+- If cloning fails with "Host key verification failed", use HTTPS for that run only: put `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf GIT_CONFIG_VALUE_0=git@github.com:` in front of each command. Do not change the user's git or SSH settings.
+- Then tell the user to open a new session, and to say "set up this project".
+- Never ask for a password or token. This repository is public.
+
+## Contributing and licence
+
+Ideas and fixes are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). Free under the [MIT licence](LICENSE). More free plugins: [itsmahmoodfathi/plugins](https://github.com/itsmahmoodfathi/plugins).

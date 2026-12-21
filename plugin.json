@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-project-setup",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Gives any AI project (code or not) a memory in its own folder: one rules file every assistant reads, a handoff file that carries the state between sessions, and short project instructions that never go stale.",
   "author": {
     "name": "itsmahmoodfathi",
@@ -36,7 +36,7 @@
           "Wrap up this session",
           "Check my project setup"
         ],
-        "brandColor": "#2F6FED",
+        "brandColor": "#2459D3",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
       }

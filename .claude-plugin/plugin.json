@@ -1,7 +1,7 @@
 {
   "name": "ai-project-setup",
   "displayName": "AI Project Setup",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Gives any AI project (code or not) a memory in its own folder: one rules file every assistant reads, a handoff file that carries the state between sessions, and short project instructions that never go stale.",
   "author": {
     "name": "itsmahmoodfathi",

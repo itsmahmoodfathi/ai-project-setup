@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 (2026-12-22)
+- Works in more AI tools: Claude app, Claude Code, Codex and ChatGPT desktop, Gemini CLI, Cursor and Copilot. New pages in English and Arabic with a demo and steps for each tool.
+- Clearer skill names: setup is `project-setup`, handoff is `project-handoff`, add-rule is `add-project-rule`, instructions is `project-instructions`, make-skill is `make-project-skill`, checkup is `project-checkup`.
+- Gemini CLI does not read AGENTS.md by default, so setup now writes the small settings file that makes it do so.
+- The checker also looks at `.agents/skills`, and finds skill descriptions that some tools cannot read.
+
 ## 0.1.1 (2026-12-15)
 - Setup creates its own folder when not started in one, and ends by telling you which folder to open next time. README: install by link, chat-app zips.
 

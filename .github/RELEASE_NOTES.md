@@ -1,9 +1,7 @@
-**Claude Code:** paste `Install the plugin from https://github.com/itsmahmoodfathi/ai-project-setup` into Claude Code, or run:
+**Install:** open the [README](https://github.com/itsmahmoodfathi/ai-project-setup#install) and pick your AI tool. In Claude Code, paste:
 ```
-/plugin marketplace add itsmahmoodfathi/plugins
-/plugin install ai-project-setup@itsmahmoodfathi
+Install the plugin from https://github.com/itsmahmoodfathi/ai-project-setup
 ```
-**claude.ai:** Plugins, Add, Upload plugin, pick `ai-project-setup-plugin.zip` (or upload the skill zips under Customize, Skills).
-**ChatGPT:** Skills, Create, Upload from your computer, pick a skill zip.
+**Already installed?** See [Update](https://github.com/itsmahmoodfathi/ai-project-setup#update).
 
-Each `ai-project-setup-<skill>.zip` is one self-contained skill. Changes: see CHANGELOG.md.
+**The files below** are for apps that need an upload: `ai-project-setup-plugin.zip` is the whole plugin, and each other zip holds one skill. What changed: [CHANGELOG.md](https://github.com/itsmahmoodfathi/ai-project-setup/blob/main/CHANGELOG.md).
