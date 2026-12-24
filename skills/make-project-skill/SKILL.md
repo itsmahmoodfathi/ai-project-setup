@@ -5,6 +5,8 @@ description: 'Turns a workflow that keeps repeating in a project into a project 
 
 # Make a project skill
 
+**First use, or after an update:** look for `docs/AI-SETUP.md` in the project (in an AI project it is a part of the one packed file). If it is missing, or its plugin version is not the one in `../project-setup/VERSION`, follow `../project-setup/references/guided-setup.md`. It is short, and a request the person already made comes first. Then continue here.
+
 Goal: a repeated workflow becomes a short, reliable recipe, so every session does it the same good way and nobody explains it again.
 
 ## Steps

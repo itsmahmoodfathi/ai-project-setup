@@ -4,7 +4,7 @@ Paste the text below the line into the chat product's project settings, replacin
 - Claude Projects (coordinator and threads): gear icon in the project header, General, Project instructions (limit 16,000 characters).
 - claude.ai Projects: the project page, "Set project instructions".
 - ChatGPT Projects: the project's instructions field.
-- Gemini Gems: edit the Gem, Instructions.
+- Gemini with a work or school account: edit the Gem, Instructions. Personal accounts have skills instead of Gems since December 2026.
 
 It points to the folder on purpose: the rules live in AGENTS.md, which the assistants keep current, so this text does not go stale. Change it only when the folder's main files move or the approval list changes.
 

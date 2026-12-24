@@ -98,8 +98,8 @@ npx skills@latest add itsmahmoodfathi/ai-project-setup
 
 You get the method, without the automatic install.
 
-1. Download the skill zips you want from the [latest release](https://github.com/itsmahmoodfathi/ai-project-setup/releases/latest) and unzip them.
-2. Create a Project (ChatGPT) or a Gem (Gemini) and add the `SKILL.md` files to it.
+1. Download the skill zips you want from the [latest release](https://github.com/itsmahmoodfathi/ai-project-setup/releases/latest).
+2. **ChatGPT:** unzip them, create a Project, and add the `SKILL.md` files to it, plus `guided-setup.md` from the setup zip. **Gemini app** (personal account, on a computer): open **Skills**, **Create**, **Upload** and choose a zip as it is.
 3. Say: **"Follow the SKILL.md that fits my request. Set up this project."**
 
 On ChatGPT Business, Enterprise and Edu you can upload each zip as a skill instead: **Plugins**, **Skills**, **Add**, **Upload from your computer**.
@@ -114,7 +114,21 @@ You do not need to know the terminal, and you do not need to create any folder f
 2. **Windows only:** install [Git for Windows](https://git-scm.com/download/win), keep every default answer, then restart the Claude app.
 3. Open the **Code** tab and choose any folder, for example Documents.
 4. Paste the install line, answer **yes** when it asks to run a command, and open a new session when it says it is done.
-5. Say **"set up this project"**. It asks you a few questions, creates the folder, and tells you which one to open next time.
+5. Say **"set up this project"**. It shows a few choices, sets everything up, and tells you how to come back next time.
+
+## Choose where it lives
+
+The first time, say **"set up this project"** and pick what suits you. You can change it later: say **"change my setup"**.
+
+| Your choice | Good for | What happens |
+|---|---|---|
+| **On my computer** | Most people with a laptop | It creates a folder and works in it |
+| **In an AI project** | Web and phone | It gives you one file to add to a Claude or ChatGPT project |
+| **Both** | Laptop at home, phone outside | The folder is the main copy, and the project gets the file |
+| **In a private online repository** | People who already use GitHub | It saves the files there, after your yes |
+| **Just try it** | A quick look | Nothing is saved |
+
+In a folder or a repository the AI updates its files itself. In a project it gives you a new file when something changes.
 
 ## What you can say
 
@@ -125,7 +139,7 @@ Talk normally, in English or Arabic. These are examples, not commands.
 | "set up this project" | asks up to five questions, then writes the files. Never overwrites yours | [`project-setup`](skills/project-setup/SKILL.md) |
 | "wrap up" | saves what is done, what is waiting and the next task | [`project-handoff`](skills/project-handoff/SKILL.md) |
 | "from now on, always ..." | puts the rule in its one place, with the reason | [`add-project-rule`](skills/add-project-rule/SKILL.md) |
-| "write my project instructions" | a short text to paste once into Claude Projects, ChatGPT Projects or a Gem | [`project-instructions`](skills/project-instructions/SKILL.md) |
+| "write my project instructions" | a short text to paste once into Claude Projects, ChatGPT Projects | [`project-instructions`](skills/project-instructions/SKILL.md) |
 | "make this a skill" | turns work you repeat into a skill you can call by name | [`make-project-skill`](skills/make-project-skill/SKILL.md) |
 | "check my project setup" | a score out of 100, and it fixes what is safe to fix | [`project-checkup`](skills/project-checkup/SKILL.md) |
 
@@ -176,6 +190,8 @@ Everything is plain text in your own folder. The plugin sends nothing anywhere.
 | Gemini CLI | `gemini extensions update ai-project-setup` |
 | Copilot CLI | `copilot plugin update ai-project-setup@itsmahmoodfathi` |
 | Others | `npx skills@latest update` |
+
+The first time you use it after an update, it tells you what is new and asks only what it does not know yet. It never overwrites your files.
 
 What changed: [CHANGELOG.md](CHANGELOG.md).
 

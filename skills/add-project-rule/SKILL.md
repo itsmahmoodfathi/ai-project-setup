@@ -5,6 +5,8 @@ description: 'Records a new standing rule, preference or decision in its one can
 
 # Add or change a rule
 
+**First use, or after an update:** look for `docs/AI-SETUP.md` in the project (in an AI project it is a part of the one packed file). If it is missing, or its plugin version is not the one in `../project-setup/VERSION`, follow `../project-setup/references/guided-setup.md`. It is short, and a request the person already made comes first. Then continue here.
+
 Goal: one place per rule. The project gets smarter every session without its files getting longer and contradicting themselves.
 
 ## Where a rule belongs

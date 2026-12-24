@@ -5,6 +5,8 @@ description: 'Audits a project folder''s AI setup and fixes what is safe to fix 
 
 # Project checkup
 
+**First use, or after an update:** look for `docs/AI-SETUP.md` in the project (in an AI project it is a part of the one packed file). If it is missing, or its plugin version is not the one in `../project-setup/VERSION`, follow `../project-setup/references/guided-setup.md`. It is short, and a request the person already made comes first. Then continue here.
+
 ## Steps
 1. **Run the checker** from the project root (Python 3, no installs needed):
    ```bash

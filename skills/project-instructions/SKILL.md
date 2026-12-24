@@ -1,9 +1,11 @@
 ---
 name: project-instructions
-description: 'Writes or refreshes the short project instructions text that a person pastes into Claude Projects (coordinator and threads), claude.ai Projects, ChatGPT Projects or a Gemini Gem, so that it points to the folder''s AGENTS.md and HANDOFF.md and never goes stale. Use for "write the project instructions", "update my project prompt", "instructions for my ChatGPT project", or after AGENTS.md changed its approval list.'
+description: 'Writes or refreshes the short project instructions text that a person pastes into Claude Projects (coordinator and threads), claude.ai Projects or ChatGPT Projects, so that it points to the folder''s AGENTS.md and HANDOFF.md and never goes stale. Use for "write the project instructions", "update my project prompt", "instructions for my ChatGPT project", or after AGENTS.md changed its approval list.'
 ---
 
 # Project instructions that never go stale
+
+**First use, or after an update:** look for `docs/AI-SETUP.md` in the project (in an AI project it is a part of the one packed file). If it is missing, or its plugin version is not the one in `../project-setup/VERSION`, follow `../project-setup/references/guided-setup.md`. It is short, and a request the person already made comes first. Then continue here.
 
 The idea: project instructions are pasted by hand, so they go stale. Make them a pointer. They say where the rules are and carry only what must reach every conversation even before a file is read.
 
@@ -20,7 +22,7 @@ The idea: project instructions are pasted by hand, so they go stale. Make them a
 2. Write the text into PROJECT-INSTRUCTIONS.md below a `---` line, using the project-setup skill's `../project-setup/templates/PROJECT-INSTRUCTIONS.md`. Aim for under 3,000 characters; the hard limit for Claude Projects is 16,000.
 3. Adjust for where it will be pasted:
    - Claude Projects (coordinator and threads): cloud threads read the repository's CLAUDE.md, so the AGENTS.md import reaches them. Threads on the person's own computer start with these instructions but not project memory.
-   - claude.ai Projects and Gemini Gems: they cannot read a local folder. Tell the person to add AGENTS.md, HANDOFF.md and START-HERE.md to the project's knowledge files, and to re-upload HANDOFF.md when it changes; or connect the folder through a connector if they have one.
+   - claude.ai Projects: they cannot read a local folder. Tell the person to add AGENTS.md, HANDOFF.md and START-HERE.md to the project's knowledge files, and to re-upload HANDOFF.md when it changes; or connect the folder through a connector if they have one.
    - ChatGPT Projects: same as above (add the files to the project). Codex reads AGENTS.md from the repository directly.
 4. Give the person the exact steps as a numbered list, with the text ready to paste in a code block.
 5. Record the date in docs/DECISIONS.md.

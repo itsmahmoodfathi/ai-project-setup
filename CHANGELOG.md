@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0 (2026-12-24)
+- Guided setup: choose with clickable options where it lives (your computer, an AI project on the web or phone, both, or a private online repository), and move it later. After an update it tells you what is new and asks only new questions.
+
 ## 0.2.0 (2026-12-22)
 - Works in more AI tools: Claude app, Claude Code, Codex and ChatGPT desktop, Gemini CLI, Cursor and Copilot. New pages in English and Arabic with a demo and steps for each tool.
 - Clearer skill names: setup is `project-setup`, handoff is `project-handoff`, add-rule is `add-project-rule`, instructions is `project-instructions`, make-skill is `make-project-skill`, checkup is `project-checkup`.
