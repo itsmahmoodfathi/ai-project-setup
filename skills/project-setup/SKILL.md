@@ -7,6 +7,22 @@ description: 'Sets up a new AI project folder (or upgrades an existing one) with
 
 Goal: any assistant (Claude, ChatGPT, Codex, Gemini, Cursor) that opens this folder knows the rules, the current state and the next task within one minute of reading, and the person never has to repeat themselves.
 
+## The first card
+Ask these four together, with clickable choices if your tool has them, else as a short list with letters. In the person's own language and dialect. Leave out what you already know.
+
+| Question | Options |
+|---|---|
+| Where should this project live? | On this computer (Recommended when you work in a folder here) · In an AI project (Recommended in a normal chat) · Both · In a private online repository · Just try it now |
+| What kind of work is it? | Code · Writing or content · Study or research · Business or personal admin |
+| Which AI tools will work on it? | Only this one · Several AI tools · Claude Projects with threads · A team |
+| How should I reply? | Short and plain (Recommended) · Detailed · Teach me as we go |
+
+Show at most 4 places, only the ones that work from where you are. `references/guided-setup.md` has the full steps: read it before you create anything. If you cannot open it, use this card and the steps in this file.
+
+Two things every setup ends with, also without the guide:
+- **`docs/AI-SETUP.md`** with the plugin version (from `VERSION` next to this file), where it lives, and the answers.
+- **In an AI project, or from a normal chat: one file, `Project files.md`,** as a download. It holds AGENTS.md, HANDOFF.md, START-HERE.md and docs/, each part under a line `===== FILE: <path> =====`. Say where to add it (Claude: **Projects**, the project's files. ChatGPT: the project's **Sources**), and give a new one whenever something changes. Loose files in a chat's own storage are lost.
+
 ## The structure you create
 
 | File | Job | Changes |
