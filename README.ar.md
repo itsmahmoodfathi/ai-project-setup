@@ -39,6 +39,8 @@ Install the plugin from https://github.com/itsmahmoodfathi/ai-project-setup
 
 وبعدها افتح session جديدة وقول **"set up this project"**.
 
+**على الويب (claude.ai/code):** الـ session الجديدة مش بتحتفظ بالإضافة لو ثبّتها جوه session تانية. ضيفها مرة واحدة لحسابك: افتح [claude.ai/customize/plugins](https://claude.ai/customize/plugins)، وضيف الـ marketplace ده: `itsmahmoodfathi/plugins`، وبعدها **ai-project-setup**، وافتح session جديدة.
+
 </details>
 
 <details>
